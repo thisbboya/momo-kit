@@ -1,0 +1,11 @@
+{
+  "name": "momo-kit",
+  "version": "0.1.0",
+  "description": "One TypeScript interface for mobile money in Ghana: Paystack, Flutterwave, Hubtel and MTN MoMo, with a practice sandbox and safe webhook checks.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "keywords": ["mobile money", "momo", "ghana", "paystack", "flutterwave", "hubtel", "mtn"],
+  "scripts": { "test": "vitest run", "typecheck": "tsc --noEmit", "dev": "wrangler dev -c demo/wrangler.jsonc", "deploy": "wrangler deploy -c demo/wrangler.jsonc" },
+  "devDependencies": { "@cloudflare/workers-types": "^4.20251201.0", "typescript": "^5.9.0", "vitest": "^3.2.0", "wrangler": "^4.50.0" }
+}

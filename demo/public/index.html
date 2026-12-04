@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>momo-kit</title>
+<meta name="description" content="Take mobile money payments in Ghana from TypeScript. Paystack, Flutterwave, Hubtel or MTN MoMo behind one API.">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>momo-kit</h1>
+    <p class="lead">Mobile money payments in Ghana from TypeScript. Paystack, Flutterwave, Hubtel or MTN MoMo, same code.</p>
+    <p class="links"><a href="https://github.com/thisbboya/momo-kit">GitHub</a> · MIT</p>
+  </header>
+
+  <section class="card" id="try">
+    <h2>Try it</h2>
+    <p class="note">This runs against the built-in sandbox. Nothing is charged.</p>
+    <label>Phone number<input id="phone" inputmode="tel" placeholder="024 123 4567" value="024 123 4567"></label>
+    <div id="net" class="net"></div>
+    <label>Amount (GHS)<input id="amount" inputmode="decimal" value="20"></label>
+    <button id="pay">Pay</button>
+    <div id="out" class="out" hidden></div>
+    <p class="hint">Last digit of the number picks what happens: <b>1</b> declined, <b>2</b> never approved, <b>3</b> network error, anything else pays after a few seconds.</p>
+  </section>
+
+  <section class="card">
+    <h2>Usage</h2>
+<pre><code>import { Momo, PaystackProvider } from "momo-kit";
+
+const momo = new Momo(new PaystackProvider({ secretKey: env.PAYSTACK_SECRET }));
+
+const charge = await momo.charge({ amount: 20, phone: "024 123 4567", reference: "order_42" });
+// charge.next === "approve_on_phone"
+
+const done = await momo.waitFor("order_42");
+if (done.status === "success") giveThemTheirStuff();</code></pre>
+    <p>Webhooks:</p>
+<pre><code>const event = await momo.confirm("paystack", await req.text(), req.headers);
+if (!event) return new Response("bad signature", { status: 401 });
+// event.status comes from asking Paystack again, not from the webhook body</code></pre>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
